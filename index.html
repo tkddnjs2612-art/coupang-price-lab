@@ -1,0 +1,21 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>생활꿀템연구소 최저가 연구실</title></head><body>
+<p>이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+<h1>생활꿀템연구소 최저가 연구실</h1>
+<p>비교 대상 상품 중 단위가격이 가장 저렴한 순서입니다. 가격은 확인 시각 기준입니다.</p>
+<div id="list">불러오는 중…</div>
+<script>
+fetch('data.json').then(r=>r.json()).then(items=>{
+  items.sort((a,b)=>(a.unit_price??1e18)-(b.unit_price??1e18));
+  document.getElementById('list').innerHTML = items.map(p=>`
+    <div style="border:1px solid #ddd;padding:12px;margin:8px 0">
+      <img src="${p.image||''}" width="120"><br>
+      <b>${p.name||''}</b><br>
+      ${p.price?.toLocaleString()}원
+      ${p.unit_price?`· 단위가격 ${p.unit_price}원/${p.unit}`:''}<br>
+      확인: ${p.checked_at}<br>
+      <a href="${p.url}" target="_blank" rel="nofollow sponsored">쿠팡에서 구매하기</a>
+    </div>`).join('');
+});
+</script></body></html>
